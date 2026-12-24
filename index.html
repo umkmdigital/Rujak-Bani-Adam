@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rujak Bani Adam | Segar, Pedas, Nikmat!</title>
+  <meta name="description" content="Nikmati segarnya Rujak Jambu Kristal, Nanas, dan Mangga Bani Adam. Harga mulai Rp5.000. Pesan sekarang!">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #246b3b;
+      --green-dark: #174b2b;
+      --lime: #a8c957;
+      --yellow: #ffd45c;
+      --orange: #f28b35;
+      --cream: #fff9e9;
+      --white: #ffffff;
+      --text: #293b2d;
+      --muted: #68756b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+    header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 15px rgba(0,0,0,.06);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      color: var(--green);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .nav-button {
+      background: var(--green);
+      color: white;
+      padding: 11px 19px;
+      border-radius: 30px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 75px 0;
+      background: linear-gradient(120deg, #edf6d7, #fff4d5);
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e0edbd;
+      color: var(--green-dark);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--green-dark);
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.17;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--orange);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 480px;
+      margin-bottom: 27px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 23px;
+      border-radius: 30px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--green);
+      border: 1px solid #dce7d5;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-image img {
+      height: 430px;
+      border-radius: 35px;
+      box-shadow: 0 18px 35px rgba(42, 75, 35, .16);
+    }
+
+    .price-note {
+      position: absolute;
+      bottom: 20px;
+      left: -20px;
+      background: var(--yellow);
+      color: var(--green-dark);
+      padding: 15px 22px;
+      border-radius: 18px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+
+    /* GENERAL SECTION */
+    section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading small {
+      color: var(--orange);
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      color: var(--green-dark);
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+    .about-content {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .about-image img {
+      height: 350px;
+      border-radius: 28px;
+    }
+
+    .about-text h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 30px;
+      color: var(--green-dark);
+      margin-bottom: 15px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 22px;
+    }
+
+    .feature {
+      background: #edf5df;
+      padding: 13px;
+      border-radius: 13px;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    /* MENU */
+    .menu-section {
+      background: #f0f5e5;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 23px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(40, 75, 30, .08);
+      transition: .25s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .menu-card img {
+      height: 220px;
+    }
+
+    .menu-info {
+      padding: 22px;
+    }
+
+    .menu-info h3 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--green-dark);
+      font-size: 20px;
+      margin-bottom: 7px;
+    }
+
+    .menu-info p {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 44px;
+    }
+
+    .menu-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 17px;
+    }
+
+    .price {
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .order-small {
+      background: var(--green);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* FLAVORS */
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
+
+    .flavor-card {
+      text-align: center;
+      background: white;
+      padding: 25px 12px;
+      border-radius: 20px;
+      box-shadow: 0 5px 18px rgba(0,0,0,.05);
+    }
+
+    .flavor-card .emoji {
+      font-size: 35px;
+      margin-bottom: 9px;
+    }
+
+    .flavor-card h3 {
+      color: var(--green-dark);
+      font-size: 17px;
+    }
+
+    .flavor-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* PROMO */
+    .promo {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    .promo h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .promo p {
+      color: #e3f0dc;
+      margin-bottom: 22px;
+    }
+
+    .promo .btn {
+      background: var(--yellow);
+      color: var(--green-dark);
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .contact-card {
+      background: white;
+      padding: 28px;
+      border-radius: 22px;
+      box-shadow: 0 6px 22px rgba(0,0,0,.05);
+    }
+
+    .contact-card h3 {
+      color: var(--green-dark);
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 15px;
+    }
+
+    .contact-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #edf0e8;
+      color: var(--muted);
+    }
+
+    .contact-item strong {
+      color: var(--text);
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--green-dark);
+      color: white;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer p {
+      color: #d7e6d4;
+      margin-top: 5px;
+    }
+
+    /* WHATSAPP FLOAT */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 200;
+      background: #20bd63;
+      color: white;
+      padding: 14px 19px;
+      border-radius: 40px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .hero-content,
+      .about-content,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 50px 0;
+      }
+
+      .hero-image img {
+        height: 300px;
+      }
+
+      .price-note {
+        left: 10px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .flavor-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .logo {
+        font-size: 17px;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .section-heading h2 {
+        font-size: 26px;
+      }
+
+      .about-image img {
+        height: 260px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">BANI <span>ADAM.</span></a>
+
+        <div class="nav-links">
+          <a href="#beranda">Beranda</a>
+          <a href="#tentang">Tentang</a>
+          <a href="#menu">Menu</a>
+          <a href="#kontak">Kontak</a>
+        </div>
+
+        <a class="nav-button" href="https://wa.me/6287884838932">
+          Pesan Sekarang
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="container hero-content">
+
+      <div>
+        <span class="tag">🍃 Segar • Nikmat • Bikin Nagih</span>
+
+        <h1>
+          Segarnya Buah,<br>
+          <span>Nikmatnya Rujak!</span>
+        </h1>
+
+        <p>
+          Nikmati kesegaran Rujak Jambu Kristal, Nanas, dan Mangga
+          dengan pilihan rasa yang bisa kamu sesuaikan.
+          Cocok untuk menemani hari-harimu!
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">Lihat Menu</a>
+          <a href="https://wa.me/6287884838932" class="btn btn-secondary">
+            Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=1000&q=85"
+          alt="Aneka buah segar"
+        >
+        <div class="price-note">
+          Mulai Rp5.000 saja!
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="tentang">
+    <div class="container about-content">
+
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=900&q=85"
+          alt="Buah segar untuk rujak"
+        >
+      </div>
+
+      <div class="about-text">
+        <span class="tag">Tentang Kami</span>
+
+        <h2>Kenalan dengan Rujak Bani Adam</h2>
+
+        <p>
+          Rujak Jambu Kristal, Nanas & Mangga Bani Adam merupakan
+          usaha kuliner yang menawarkan aneka rujak buah segar
+          dengan pilihan rasa yang beragam.
+        </p>
+
+        <p>
+          Kami menghadirkan pilihan buah jambu kristal, nanas,
+          dan mangga yang cocok dinikmati sebagai camilan segar
+          dengan harga yang ramah di kantong.
+        </p>
+
+        <div class="features">
+          <div class="feature">🍈 Aneka Buah Segar</div>
+          <div class="feature">🌶️ Pilihan Rasa</div>
+          <div class="feature">💛 Harga Terjangkau</div>
+          <div class="feature">🥭 Cocok untuk Camilan</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+
+      <div class="section-heading">
+        <small>Menu Favorit</small>
+        <h2>Pilih Rujak Kesukaanmu!</h2>
+        <p>Aneka rujak buah dengan harga mulai Rp5.000–Rp10.000.</p>
+      </div>
+
+      <div class="menu-grid">
+
+        <!-- JAMBU -->
+        <div class="menu-card">
+          <img
+            src="https://images.unsplash.com/photo-1536511132770-e5058c7e8c46?auto=format&fit=crop&w=800&q=85"
+            alt="Jambu kristal segar"
+          >
+          <div class="menu-info">
+            <h3>Rujak Jambu Kristal</h3>
+            <p>Jambu kristal segar dengan tekstur renyah dan bumbu rujak pilihan.</p>
+            <div class="menu-bottom">
+              <span class="price">Rp5.000–10.000</span>
+              <a class="order-small" href="#" onclick="pesan('Rujak Jambu Kristal'); return false;">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- NANAS -->
+        <div class="menu-card">
+          <img
+            src="https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=800&q=85"
+            alt="Buah nanas segar"
+          >
+          <div class="menu-info">
+            <h3>Rujak Nanas</h3>
+            <p>Potongan nanas dengan perpaduan rasa asam, manis, dan bumbu rujak.</p>
+            <div class="menu-bottom">
+              <span class="price">Rp5.000–10.000</span>
+              <a class="order-small" href="#" onclick="pesan('Rujak Nanas'); return false;">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- MANGGA -->
+        <div class="menu-card">
+          <img
+            src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=800&q=85"
+            alt="Buah mangga segar"
+          >
+          <div class="menu-info">
+            <h3>Rujak Mangga</h3>
+            <p>Mangga dengan sensasi asam segar yang nikmat dipadukan dengan bumbu rujak.</p>
+            <div class="menu-bottom">
+              <span class="price">Rp5.000–10.000</span>
+              <a class="order-small" href="#" onclick="pesan('Rujak Mangga'); return false;">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FLAVORS -->
+  <section id="rasa">
+    <div class="container">
+
+      <div class="section-heading">
+        <small>Pilihan Rasa</small>
+        <h2>Sesuaikan dengan Selera!</h2>
+        <p>Pilih sensasi rasa favoritmu saat memesan.</p>
+      </div>
+
+      <div class="flavor-grid">
+
+        <div class="flavor-card">
+          <div class="emoji">🌶️</div>
+          <h3>Pedas</h3>
+          <p>Untuk pecinta sensasi pedas.</p>
+        </div>
+
+        <div class="flavor-card">
+          <div class="emoji">🍯</div>
+          <h3>Manis</h3>
+          <p>Perpaduan rasa manis yang nikmat.</p>
+        </div>
+
+        <div class="flavor-card">
+          <div class="emoji">🧂</div>
+          <h3>Asin</h3>
+          <p>Rasa gurih yang menggugah selera.</p>
+        </div>
+
+        <div class="flavor-card">
+          <div class="emoji">🧊</div>
+          <h3>Dingin</h3>
+          <p>Sensasi rujak dingin yang menyegarkan.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO -->
+  <section class="promo">
+    <div class="container">
+      <h2>Lagi Pengen yang Segar?</h2>
+      <p>Yuk, nikmati rujak buah favoritmu bersama Bani Adam!</p>
+      <a href="https://wa.me/6287884838932" class="btn">
+        Pesan Sekarang via WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="kontak">
+    <div class="container">
+
+      <div class="section-heading">
+        <small>Hubungi Kami</small>
+        <h2>Yuk, Mampir ke Bani Adam!</h2>
+        <p>Kami siap melayani pesanan rujak favoritmu.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-card">
+          <h3>📍 Informasi Usaha</h3>
+
+          <div class="contact-item">
+            <strong>Nama Usaha</strong><br>
+            Rujak Jambu Kristal, Nanas & Mangga Bani Adam
+          </div>
+
+          <div class="contact-item">
+            <strong>Alamat</strong><br>
+            Alun-alun Tanjungsari
+          </div>
+
+          <div class="contact-item">
+            <strong>WhatsApp</strong><br>
+            0878-8483-8932
+          </div>
+
+          <a
+            class="map-link"
+            href="https://www.google.com/maps/search/?api=1&query=Alun-alun+Tanjungsari+Sumedang"
+            target="_blank"
+          >
+            Lihat Lokasi di Google Maps →
+          </a>
+        </div>
+
+        <div class="contact-card">
+          <h3>💬 Pesan Rujak Favoritmu</h3>
+          <p style="color:var(--muted); margin-bottom:20px;">
+            Ingin memesan rujak? Hubungi kami melalui WhatsApp
+            untuk menanyakan menu dan melakukan pemesanan.
+          </p>
+
+          <a
+            href="https://wa.me/6287884838932?text=Halo%20Bani%20Adam%2C%20saya%20ingin%20memesan%20rujak."
+            class="btn btn-primary"
+          >
+            Hubungi WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <h3>Rujak Bani Adam 🍈</h3>
+      <p>Segar Buahnya, Nikmat Rasanya!</p>
+      <p>© <span id="year"></span> Bani Adam. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a
+    href="https://wa.me/6287884838932"
+    class="wa-float"
+    target="_blank"
+    aria-label="Chat WhatsApp"
+  >
+    ☎ WhatsApp
+  </a>
+
+  <script>
+    const nomorWhatsApp = "6287884838932";
+
+    function pesan(menu) {
+      const pesanWA = `Halo Bani Adam, saya ingin memesan ${menu}. Apakah masih tersedia?`;
+      const link = `https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(pesanWA)}`;
+      window.open(link, "_blank");
+    }
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
